@@ -60,6 +60,15 @@ Prüfartefakt, wird aber nicht als vollständiger Ersatz fremder Paketstände be
 
 ## Sicherung, Rücksprung und Auslieferung
 
+Bei der anschließenden CI-Nachprüfung war das im Parent-POM eingetragene alte
+Fraunhofer-/Netmedia-Plugin-Repository nicht erreichbar. Für alle neun dort
+explizit versionierten Plugins wurde die jeweilige unveränderte POM-Version
+bei Maven Central mit HTTP 200 verifiziert. Der zusätzliche Repository-Eintrag
+wurde deshalb in einem getrennten Build-Commit entfernt; Maven nutzt seine
+bisher bereits vorhandene Standardquelle Central. Plugin-/Bibliotheksversionen
+und Prüfgates wurden dafür nicht geändert. Diese Build-Bereinigung verändert
+die HTTP-Prüfung nicht.
+
 Ausgangspunkt ist Commit `c6be5c6a32f9d90e8771eccb86448e6d3401f9b2` bzw. das Tag
 `codeon-preview-2026-11-07`. Vor der Änderung wurde eine vollständige lokale
 Git-Bundle-Sicherung erstellt und verifiziert. Die Änderung entsteht auf einem
