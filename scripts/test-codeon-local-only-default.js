@@ -27,6 +27,14 @@ assert.match(serverSource, /String host = requireLoopbackHost\(this\.serverPrope
     'The server must validate its bind address before opening connectors.');
 assert.ok(packagedServerClass.includes(Buffer.from('CodeON server.ip must be a loopback address')),
     'The packaged server class must contain the loopback guard.');
+assert.match(serverSource, /server\.setHandler\(new LoopbackHostHandler\(handlers\)\)/,
+    'The HTTP Host guard must wrap both REST and static resources.');
+assert.ok(packagedServerClass.includes(Buffer.from('de/fhg/iais/roberta/main/LoopbackHostHandler')),
+    'The packaged server must install the HTTP Host guard.');
+const packagedHostGuard = execFileSync('unzip',
+    ['-p', jarPath, 'de/fhg/iais/roberta/main/LoopbackHostHandler.class']);
+assert.ok(packagedHostGuard.includes(Buffer.from('CodeON accepts only local HTTP hosts.')),
+    'The packaged server must include the HTTP Host guard implementation.');
 assert.match(read('start-codeon-rcx.py'), /server\.ip=127\.0\.0\.1/,
     'The Python launcher must keep its loopback override.');
 assert.match(read('ora.sh'), /server\.ip=127\.0\.0\.1/,

@@ -49,6 +49,16 @@ Startskripte binden nur an `127.0.0.1`; der historische Docker-Startpfad ist
 keine unterstützte öffentliche Bereitstellung. Eine Netzwerkweiterleitung
 außerhalb von CodeON kann diese Schutzgrenze dennoch umgehen.
 
+Zusätzlich prüft der Server HTTP-Host-Angaben vor den Webseiten- und
+REST-Endpunkten. Zulässig sind ausschließlich `localhost`, `127.0.0.1` und
+`[::1]`, jeweils ohne Port oder mit einem gültigen Port von 1 bis 65535.
+Fremde, fehlende oder mehrdeutige Host-Angaben werden abgewiesen; absolute
+Request-URLs dürfen diese Prüfung nicht umgehen. Die Prüfung löst keine
+Hostnamen über DNS auf und vertraut keinen Forwarded-Host-Headern. Eigene
+Domainnamen, LAN-Adressen und Reverse-Proxys gehören nicht zum unterstützten
+Betrieb. Technische Details und Prüfgrenzen stehen in
+[`docs/CodeON_HTTP_Host_2026-12-31.md`](docs/CodeON_HTTP_Host_2026-12-31.md).
+
 Optionale externe Dienste wie die Edison-Programmierschnittstelle oder ein
 ausdrücklich ausgewählter Code-Buddy-Anbieter sind davon getrennt; ihre
 Datenübertragung ist in der README beschrieben.
