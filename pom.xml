@@ -45,19 +45,6 @@
         <module>RobotRCX</module>
         <module>OpenRobertaServer</module>
     </modules>
-    <pluginRepositories>
-        <pluginRepository>
-            <id>NM-releases</id>
-            <name>Netmedia releases repository</name>
-            <url>https://jfrog.iais.fraunhofer.de/artifactory/public</url>
-            <releases>
-                <enabled>true</enabled>
-            </releases>
-            <snapshots>
-                <enabled>false</enabled>
-            </snapshots>
-        </pluginRepository>
-    </pluginRepositories>
     <dependencyManagement>
         <dependencies>
             <dependency>

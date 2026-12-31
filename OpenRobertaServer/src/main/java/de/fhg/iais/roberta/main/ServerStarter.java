@@ -204,7 +204,7 @@ public class ServerStarter {
                     restHttpHandler,
                     defaultHandler
                 });
-        server.setHandler(handlers);
+        server.setHandler(new LoopbackHostHandler(handlers));
 
         StringBuilder sb = new StringBuilder();
         if ( httpPort > 0 ) {
