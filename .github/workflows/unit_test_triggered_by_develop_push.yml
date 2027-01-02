@@ -78,6 +78,8 @@ jobs:
         run: mvn --batch-mode -pl OpenRobertaServer -am -Dtest=CodeOnLegacyProgramRegressionTest,ServerStarterLoopbackTest,LoopbackHostHandlerTest,FullRestRequestProviderImportTest,ProgramImportHttpTest -DfailIfNoTests=false -DargLine='--add-opens java.base/java.lang=ALL-UNNAMED' test
       - name: Package CodeON server reactor
         run: mvn --batch-mode -pl OpenRobertaServer -am -DskipTests package
+      - name: Test shipped server JAR in isolation
+        run: python3 scripts/test-codeon-packaged-server.py
 
   # Keep the branch-protection check named "build" and require every test job.
   build:

@@ -40,7 +40,8 @@
     { "id": "test.rcx-bridge", "type": "test", "label": "RCX transfer and bounded read-only firmware diagnostics", "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest RobotRCX/src/test/python/test_rcx_bridge.py" },
     { "id": "test.legacy-programs", "type": "test", "label": "Active CodeON LEGACY programs, import limits and local HTTP boundary", "command": "mvn --batch-mode -pl OpenRobertaServer -am -Dtest=CodeOnLegacyProgramRegressionTest,ServerStarterLoopbackTest,LoopbackHostHandlerTest,FullRestRequestProviderImportTest,ProgramImportHttpTest -DfailIfNoTests=false -DargLine='--add-opens java.base/java.lang=ALL-UNNAMED' test" },
     { "id": "test.java-reactor", "type": "test", "label": "Active robot Maven reactor tests", "command": "mvn -pl OpenRobertaRobot,RobotEdison,RobotSpike,RobotCozmo,RobotApitor,RobotRCX -am -DargLine='--add-opens java.base/java.lang=ALL-UNNAMED' test" },
-    { "id": "test.server-package", "type": "test", "label": "Server reactor package build", "command": "mvn -pl OpenRobertaServer -am -DskipTests package" }
+    { "id": "test.server-package", "type": "test", "label": "Server reactor package build", "command": "mvn -pl OpenRobertaServer -am -DskipTests package" },
+    { "id": "test.packaged-server", "type": "test", "label": "HTTP host and import tests compiled only against shipped JARs (requires cached Maven test dependencies)", "command": "npm run test:packaged-server" }
   ],
   "edges": [
     { "from": "robot.rcx", "type": "implemented-by", "to": "module.rcx" },
@@ -222,6 +223,14 @@
       "robots": ["robot.rcx", "robot.edison", "robot.rcj", "robot.cozmo", "robot.apitor"],
       "tests": ["test.sensors", "test.cozmo-simulation", "test.apitor-simulation", "test.simulation-3d", "test.buddy-security"],
       "reason": "Packaged artifacts must remain synchronized with server resources and source builds."
+    },
+    {
+      "id": "packaged-server-safety",
+      "paths": ["application/lib/OpenRobertaServer.jar", "scripts/test-codeon-packaged-server.py", "docs/CodeON_Packaged_Server_Check.md"],
+      "risk": "high",
+      "robots": ["robot.rcx", "robot.edison", "robot.rcj", "robot.cozmo", "robot.apitor"],
+      "tests": ["test.graph", "test.legacy-programs", "test.server-package", "test.packaged-server"],
+      "reason": "Source tests alone cannot prove security behavior in the shipped server JAR."
     },
     {
       "id": "rcx-plugin",

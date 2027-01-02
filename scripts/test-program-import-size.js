@@ -4,6 +4,7 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
+const { execFileSync } = require('child_process');
 const root = path.resolve(__dirname, '..');
 const files = [
     'OpenRobertaWeb/src/app/roberta/controller/import.controller.js',
@@ -74,4 +75,13 @@ for (const file of files) {
     }
 }
 assert.equal(fs.readFileSync(path.join(root, files[1]), 'utf8'), fs.readFileSync(path.join(root, files[2]), 'utf8'));
+const serverJar = path.join(root, 'application/lib/OpenRobertaServer.jar');
+const packagedClass = (name) => execFileSync('unzip', ['-p', serverJar, name]);
+assert.ok(packagedClass('de/fhg/iais/roberta/javaServer/provider/ProgramImport.class').length > 0,
+    'The shipped server JAR must include the import-limit marker.');
+assert.ok(packagedClass('de/fhg/iais/roberta/javaServer/provider/FullRestRequestProvider.class')
+    .includes(Buffer.from('ORA_PROGRAM_IMPORT_TOO_LARGE')), 'The shipped request reader must include the size rejection.');
+assert.ok(packagedClass('de/fhg/iais/roberta/javaServer/restServices/all/controller/ClientProgramController.class')
+    .includes(Buffer.from('Lde/fhg/iais/roberta/javaServer/provider/ProgramImport;')),
+    'The shipped import endpoint must declare the import-limit marker.');
 console.log('Program import size: ' + checks + ' behavioral checks passed; packaged controllers identical.');
