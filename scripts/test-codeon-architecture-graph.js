@@ -126,6 +126,15 @@ assert.ok(unitTestWorkflow.includes('run: PYTHONDONTWRITEBYTECODE=1 python3 scri
 assert.ok(unitTestWorkflow.includes('run: python scripts/test_codeon_windows_admin.py'));
 assert.ok(unitTestWorkflow.includes("run: mvn --batch-mode -pl OpenRobertaRobot,RobotEdison,RobotSpike,RobotCozmo,RobotApitor,RobotRCX -am -DargLine='--add-opens java.base/java.lang=ALL-UNNAMED' test"));
 assert.match(unitTestWorkflow, /run: mvn --batch-mode -pl OpenRobertaServer -am -DskipTests package/);
+const packagedCheck = 'run: python3 scripts/test-codeon-packaged-server.py';
+assert.ok(unitTestWorkflow.includes(packagedCheck), 'CI must test the actual shipped server JAR.');
+assert.ok(unitTestWorkflow.indexOf(packagedCheck) > unitTestWorkflow.indexOf('name: Package CodeON server reactor'),
+    'Packaged tests require the existing Maven test dependencies first.');
+const packagedServerImpact = impactForPaths(graph, ['application/lib/OpenRobertaServer.jar']);
+assert.ok(packagedServerImpact.requiredChecks.some((test) => test.id === 'test.packaged-server'));
+const packagedRunnerImpact = impactForPaths(graph, ['scripts/test-codeon-packaged-server.py']);
+assert.deepStrictEqual(packagedRunnerImpact.unknownPaths, []);
+assert.ok(packagedRunnerImpact.requiredChecks.some((test) => test.id === 'test.packaged-server'));
 assertActionsArePinned(unitTestWorkflow, 'Unit test workflow');
 
 assert.match(architectureWorkflow, /permissions:\s*\n\s+contents: read/);
